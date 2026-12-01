@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0B7A2B">
+  <title>Verifikasi Keaslian Dokumen — Yayasan Al-Muhtarom</title>
+  <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="pub-nav"><div class="container"><a class="pub-brand" href="index.html"><span class="logo"><svg class="ic" viewBox="0 0 24 24"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2.5 9 2.5 12 0v-5"/><path d="M22 10v6"/></svg></span><span>Yayasan Al-Muhtarom</span></a></div></header>
+  <main class="section"><div class="container" style="max-width:720px" id="isi"></div></main>
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/ui.js"></script>
+  <script>
+  (function () {
+    'use strict';
+    const { ic, esc, fmt } = UI, el = document.getElementById('isi'), qs = new URLSearchParams(location.search);
+    el.innerHTML = '<span class="eyebrow">Verifikasi Dokumen</span><h1 class="mt-16" style="font-size:32px">Cek Keaslian Dokumen</h1><p class="muted mt-8 mb-24">Pindai QR pada surat/rapor, atau ketik 20 karakter kode verifikasi yang tercetak di dokumen.</p>' +
+      '<form class="card row wrap gap-8" id="f"><input class="input mono" name="k" placeholder="Kode verifikasi (20 karakter)" maxlength="24" required style="flex:1;min-width:220px;text-transform:uppercase" value="' + esc(qs.get('k') || '') + '"><button class="btn btn-primary">' + ic('shieldCheck', 'sm') + ' Verifikasi</button></form><div id="hasil" class="mt-24"></div>';
+    const f = document.getElementById('f'), hasil = document.getElementById('hasil');
+    async function cek(kode) {
+      if (!API.konfigValid()) { hasil.innerHTML = '<div class="alert warn">' + ic('alert') + '<div>Konfigurasi aplikasi belum lengkap.</div></div>'; return; }
+      hasil.innerHTML = UI.skeleton(3);
+      const r = await API.get('publik.verifikasiDokumen', { k: kode.trim().toUpperCase() }, 1);
+      if (!r.ok) { hasil.innerHTML = UI.galat(r.message); return; }
+      const d = r.data;
+      const kepala = { SAH: ['ok', 'checkCircle', 'Dokumen SAH', 'Dokumen ini diterbitkan resmi dan tidak berubah sejak terbit (tanda keaslian HMAC valid).'], DITARIK: ['err', 'xCircle', 'Dokumen DITARIK', 'Dokumen ini pernah diterbitkan tetapi telah ditarik dan tidak berlaku lagi.'], TIDAK_VALID: ['err', 'alert', 'Tanda keaslian tidak cocok', 'Data dokumen tidak sesuai dengan tanda keaslian. Hubungi sekolah.'], TIDAK_DITEMUKAN: ['warn', 'search', 'Kode tidak ditemukan', 'Periksa kembali kode verifikasi. Dokumen tanpa kode terdaftar tidak dapat dipastikan keasliannya.'] }[d.status];
+      const baris = (l, v) => v ? '<div class="row between" style="padding:9px 0;border-bottom:1px solid var(--border-2)"><span class="muted small">' + l + '</span><b class="small right">' + esc(v) + '</b></div>' : '';
+      hasil.innerHTML = '<div class="alert ' + kepala[0] + '" style="font-size:16px">' + ic(kepala[1], 'lg') + '<div><b style="font-size:18px">' + kepala[2] + '</b>' + kepala[3] + '</div></div>' +
+        (d.status !== 'TIDAK_DITEMUKAN' ? '<div class="card mt-16">' + baris('Nomor', d.nomor) + baris('Jenis dokumen', d.jenis) + baris('Perihal', d.perihal) + baris('Lembaga', d.lembaga) + baris('Tanggal terbit', d.terbit ? fmt.tglJam(d.terbit) : '') + baris('Ditarik', d.ditarik ? fmt.tglJam(d.ditarik) + (d.alasan ? ' — ' + d.alasan : '') : '') + baris('Sidik jari PDF (SHA-256)', d.hash) +
+          '<h4 class="mt-16 mb-8">Penanda tangan</h4>' + (d.penandatangan || []).map(s => '<div class="item mb-8"><span class="ic-box sm">' + ic('pen', 'sm') + '</span><div><div class="t small">' + esc(s.nama) + '</div><div class="s">' + esc(s.jabatan) + (s.waktu ? ' · ' + fmt.tglJam(s.waktu) : '') + ' · ' + esc(s.metode) + '</div></div></div>').join('') + '</div>' : '');
+    }
+    f.onsubmit = e => { e.preventDefault(); if (f.k.value.trim()) { history.replaceState(null, '', '?k=' + encodeURIComponent(f.k.value.trim().toUpperCase())); cek(f.k.value); } };
+    if (qs.get('k')) cek(qs.get('k'));
+  })();
+  </script>
+</body>
+</html>

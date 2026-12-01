@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#0B7A2B">
+  <title>Dashboard — Yayasan Al-Muhtarom</title>
+  <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="boot-layar" id="bootLayar"><span class="logo"><svg class="ic xl" viewBox="0 0 24 24"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2.5 9 2.5 12 0v-5"/><path d="M22 10v6"/></svg></span></div>
+  <div class="app" id="app" hidden>
+    <aside class="side" id="side" aria-label="Menu utama">
+      <div class="side-brand"><span class="logo" id="sideLogo"></span><div><div class="nm" id="sideNama">Yayasan Al-Muhtarom</div><div class="sub" id="sideSub">PORTAL AKADEMIK</div></div></div>
+      <div class="side-role" id="sideRole"></div>
+      <nav class="nav" id="nav"></nav>
+      <div class="side-foot"><div class="ta-chip"><div><div class="t1">Tahun Ajaran</div><div class="t2" id="taChip">-</div></div><span class="badge ok">Aktif</span></div></div>
+    </aside>
+    <div class="main">
+      <header class="head">
+        <button class="btn btn-ghost btn-icon menu-btn" id="menuBtn" aria-label="Buka menu"></button>
+        <div class="cari input-group" id="cariWrap"><span id="cariIc"></span><input class="input" id="cari" type="search" placeholder="Cari murid, NIS…" aria-label="Cari"></div>
+        <div class="grow"></div>
+        <div class="jam" id="jam"></div>
+        <button class="btn btn-ghost btn-icon notif-btn" id="bellBtn" aria-label="Notifikasi"></button>
+        <button class="akun" id="akunBtn" aria-haspopup="menu"><span class="avatar" id="avatar">?</span><span class="t"><b id="akunNama">-</b><span id="akunRole">-</span></span></button>
+      </header>
+      <main class="konten" id="konten" tabindex="-1"></main>
+    </div>
+    <nav class="bawah" id="bawah" aria-label="Navigasi bawah"></nav>
+  </div>
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js" defer></script>
+  <script src="js/app.js"></script>
+  <script src="js/modul/beranda.js"></script>
+  <script src="js/modul/ppdb.js"></script>
+  <script src="js/modul/murid.js"></script>
+  <script src="js/modul/impor.js"></script>
+  <script src="js/modul/absensi.js"></script>
+  <script src="js/modul/jadwal.js"></script>
+  <script src="js/modul/dokumen.js"></script>
+  <script src="js/modul/elearning.js"></script>
+  <script src="js/modul/nilai.js"></script>
+  <script src="js/modul/notif.js"></script>
+  <script src="js/modul/admin.js"></script>
+  <script src="js/ai-setup.js"></script>
+  <script>App.mulai();</script>
+</body>
+</html>
